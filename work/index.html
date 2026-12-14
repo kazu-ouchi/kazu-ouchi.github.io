@@ -9,12 +9,11 @@
 .backbar a { padding: 6px 0; }
 </style>
 <title>仕事はなぜ、1日8時間なの？</title>
-<meta name="description" content="「1日8時間労働」は、科学で決まった数字？ それとも交渉で決まった数字？ 始まりと、得をしたのは誰かをたどる記録。">
+<meta name="description" content="8時間は、もともと天井だった。今は、床として使われている。上限が“最低ライン”に変わったしくみを、歴史と今の制度から解く。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-/* Layout: 社会の裏側の部屋・展示02。絵 → 問いかけ（1タップ）→ 年表 → 俗説の検証 → 得をしたのは誰か → 問い返し → 出典。根拠の確かさを札（バッジ）で示す。明るい陳列室の単一テーマ */
 :root {
   --paper: #F4F4F0;
   --card: #FAFAF7;
@@ -74,14 +73,11 @@ section { display: flex; flex-direction: column; gap: 16px; }
 }
 .hero .tag span { background: rgba(244, 244, 240, .88); padding: 2px 8px; }
 .head { gap: 12px; margin-top: -32px; }
-.eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--brass); }
 h1 { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: clamp(2.3rem, 10vw, 3.4rem); line-height: 1.25; letter-spacing: .04em; }
 h1 span { color: var(--terra); }
 .lead { margin: 0; font-size: 16.5px; }
 
-/* 札の凡例 */
-.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0; padding: 12px 14px; list-style: none; background: var(--card); border: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
-.legend li { display: flex; align-items: center; gap: 6px; }
+/* 根拠ラベル */
 .badge { display: inline-block; padding: 1px 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
 .b-rec { background: var(--sage-soft); color: var(--sage); }
 .b-var { background: var(--brass-soft); color: var(--brass); }
@@ -90,7 +86,7 @@ h1 span { color: var(--terra); }
 
 /* 問いかけ */
 .ask { background: var(--card); border: 1px solid var(--rule); padding: 22px 18px; display: flex; flex-direction: column; gap: 14px; }
-.ask .k { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--brass); }
+.ask .k { font-weight: 500; line-height: 1.9; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--brass); }
 .ask p.q { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: clamp(1.3rem, 5.6vw, 1.55rem); line-height: 1.6; }
 .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pick button {
@@ -110,10 +106,12 @@ h1 span { color: var(--terra); }
 .answer p { margin: 0; }
 
 /* 見出し */
-.sh { display: flex; flex-direction: column; gap: 4px; }
-.sh .en { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--brass); }
 h2 { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.4; text-wrap: balance; }
-.sh p { margin: 4px 0 0; color: var(--muted); }
+h2 .badge { margin-left: 8px; vertical-align: middle; font-family: var(--body); }
+section > p { margin: 0; }
+p .badge { margin-inline: 4px; }
+p .badge:first-child { margin-left: 0; }
+h3, .statement { margin: 0; font: 800 19px/1.6 var(--mincho); text-wrap: balance; }
 
 /* 年表 */
 .tl { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); margin-left: 6px; }
@@ -133,35 +131,11 @@ h2 { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: clamp(1
 .myth[open] .open { display: none; }
 .myth .check { padding: 0 18px 20px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--rule); padding-top: 16px; }
 .myth .check p { margin: 0; font-size: 15px; }
-.myth .check ol { margin: 0; padding-left: 1.3em; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
 .verdict { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; background: var(--terra-soft); }
 .verdict b { font-family: var(--mincho); font-size: 18px; color: var(--terra); }
 
-/* 前と後 */
-.ba { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: stretch; }
-.ba > div:not(.arrow) { padding: 16px; border: 1px solid var(--rule); min-width: 0; }
-.ba .before { background: var(--wash); }
-.ba .after { background: var(--card); border-color: var(--ink); }
-.ba .lab { display: block; font-family: var(--mincho); font-weight: 800; font-size: 17px; margin-bottom: 6px; }
-.ba ul { margin: 0; padding-left: 1.2em; font-size: 14.5px; line-height: 1.85; }
-.ba .arrow { text-align: center; font-size: 22px; color: var(--terra); line-height: 1; transform: rotate(90deg); }
-.plain { margin: 0; font-size: 15px; }
-.plain .badge { margin-right: 6px; }
-@media (min-width: 640px) {
-  .ba { grid-template-columns: 1fr auto 1fr; align-items: center; }
-  .ba .arrow { transform: none; }
-}
-
-/* 得をしたのは誰か */
-.who { display: grid; grid-template-columns: 1fr; gap: 12px; }
-.who > div { background: var(--card); border: 1px solid var(--rule); padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.who b { font-family: var(--mincho); font-weight: 800; font-size: 18px; }
-.who p { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--muted); }
-@media (min-width: 640px) { .who { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
 /* 問い返し */
 .close { background: var(--wash); color: var(--ink); padding: 30px 22px; display: flex; flex-direction: column; gap: 12px; }
-.close .k { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--muted); }
 .close p { margin: 0; }
 .close .big { font-family: var(--mincho); font-weight: 800; font-size: clamp(1.45rem, 6vw, 1.9rem); line-height: 1.6; }
 
@@ -204,162 +178,139 @@ a.soon:hover { border-color: var(--terra); }
   </header>
 
   <section class="head">
-    <p class="eyebrow">当たり前の、成り立ちをたどる</p>
     <h1>仕事はなぜ、<br><span>1日8時間なの？</span></h1>
-    <p class="lead">朝9時から夕方6時まで、休憩をはさんで8時間。今では当たり前のこの長さは、いつ、誰が、なぜ決めたのでしょう。始まりをたどってみます。</p>
-    <ul class="legend" aria-label="札の見方">
-      <li><span class="badge b-rec">記録あり</span>資料で確かめられること</li>
-      <li><span class="badge b-var">諸説あり</span>有力だが説のひとつ</li>
-      <li><span class="badge b-myth">俗説</span>根拠が見つからない話</li>
-      <li><span class="badge b-view">考察</span>書き手の見方</li>
-    </ul>
+    <p class="statement">「今日の分、もう終わりました」<br>「お、早いね。<br>　じゃあ、明日の分も頼むよ」</p>
+    <p class="lead">明日の仕事は前倒しできるのに、今日の退勤は前倒しできない。</p>
+    <p class="lead">リールを見て「8時間って、結局なんなんだ」と引っかかった人へ。答えから言う。</p>
   </section>
 
   <section class="ask" aria-labelledby="askq">
-    <span class="k">まずは、ひと問い</span>
+    <h2 class="k">まずは、ひと問い</h2>
     <p class="q" id="askq">「1日8時間」は、人が集中して働ける限界として、科学的に決められた？</p>
     <div class="pick">
       <button type="button" id="yes" aria-pressed="false">○ そうだと思う</button>
       <button type="button" id="no" aria-pressed="false">× ちがうと思う</button>
     </div>
     <div class="answer" id="ans" hidden aria-live="polite">
-      <b id="ansHead"></b>
-      <p>8時間は、実験や研究から出てきた数字ではありません。<strong>1日24時間を3つに分けた合言葉</strong>と、働く人たちの運動や交渉から生まれた数字です。</p>
+      <b>答えは×だ。</b>
+      <p><span class="badge b-rec">記録あり</span>8時間は実験から出た数字ではない。1日24時間を「働く・自由・休む」で3つに割った合言葉と、100年続いた交渉から生まれた数字だ。</p>
     </div>
   </section>
 
   <section>
-    <div class="sh">
-      <span class="en">TIMELINE</span>
-      <h2>当たり前が、できるまで</h2>
-    </div>
+    <h2>結論</h2>
+    <p class="statement">8時間は、もともと天井だった。今は、床として使われている。</p>
+    <p>「これ以上は働かせるな」という上限が、いつの間にか「最低でもここにいろ」という時間に変わった。違和感の正体はこれだ。<span class="badge b-view">考察</span></p>
+  </section>
+
+  <section>
+    <h2>天井ができるまで<span class="badge b-rec">記録あり</span></h2>
     <ol class="tl">
-      <li>
-        <span class="when">1800年代はじめ 産業革命のころ <span class="badge b-rec">記録あり</span></span>
-        <span class="what">1日10〜16時間、週6日がふつうだった</span>
-        <p>工場で働く人は、子どもも含めて、朝から夜まで長時間働くのが当たり前でした。</p>
+      <li class="turn">
+        <span class="when">1817年</span>
+        <span class="what">イギリスのオーウェンが「8時間の労働、8時間の自由、8時間の休息」を掲げる。</span>
+        <p>当時は1日10〜16時間労働がふつうだった。</p>
       </li>
       <li class="turn">
-        <span class="when">1817年 イギリス <span class="badge b-rec">記録あり</span></span>
-        <span class="what">「8時間の労働、8時間の自由、8時間の休息」</span>
-        <p>工場の経営者でもあった社会改革家ロバート・オーウェンが、1日24時間を3つに分けるこの合言葉を掲げました。8という数字は、ここから始まります。</p>
-      </li>
-      <li class="turn">
-        <span class="when">1886年5月1日 アメリカ <span class="badge b-rec">記録あり</span></span>
-        <span class="what">8時間労働を求めて、30万人以上が立ち上がった</span>
-        <p>「5月1日から1日8時間を労働時間とする」と労働組合が宣言し、全米で30万人以上がストライキや交渉に参加しました。この日が、今のメーデーの始まりとされています。</p>
+        <span class="when">1886年</span>
+        <span class="what">アメリカで30万人以上が8時間を求めてストライキ。</span>
+        <p>今のメーデーの始まり。</p>
       </li>
       <li>
-        <span class="when">1914年 アメリカ・フォード社 <span class="badge b-rec">記録あり</span></span>
-        <span class="what">短くして、給料はほぼ2倍に</span>
-        <p>自動車会社のフォードは、9時間で2.34ドルだった仕事を、8時間で5ドルに変えました。働く時間は減ったのに、生産性は上がり、会社の利益も伸びたと伝えられています。1926年には、週5日・40時間制も始めました。</p>
+        <span class="when">1914年</span>
+        <span class="what">フォードが、9時間で2.34ドルの仕事を8時間で5ドルに変える。</span>
+        <p>それでも会社は儲かった。</p>
       </li>
       <li>
-        <span class="when">1919年 世界と日本 <span class="badge b-rec">記録あり</span></span>
-        <span class="what">国際ルールになり、日本の工場にも広がる</span>
-        <p>国際労働機関（ILO）の最初の条約で、「1日8時間・週48時間」が国際的な目標になりました。同じ年、日本でも川崎造船所などの工場が8時間制を取り入れています。</p>
+        <span class="when">1919年</span>
+        <span class="what">8時間が国際ルールに。</span>
+        <p>日本でも川崎造船所が取り入れる。</p>
       </li>
       <li>
-        <span class="when">1947年 日本 <span class="badge b-rec">記録あり</span></span>
-        <span class="what">労働基準法で「1日8時間」が法律に</span>
-        <p>戦後にできた労働基準法で、1日8時間・週48時間が決まりました。週の上限は、その後の改正で40時間まで短くなっています。</p>
+        <span class="when">1947年</span>
+        <span class="what">労働基準法で「1日8時間」が法律になる。</span>
       </li>
     </ol>
+    <p>8時間は、働く人が体を張って勝ち取った天井だ。ここは忘れないでおく。</p>
   </section>
 
   <section>
-    <div class="sh">
-      <span class="en">MYTH CHECK</span>
-      <h2>よく聞く話を、確かめる</h2>
-      <p>こんな話も、よく聞きます。</p>
-    </div>
+    <h2>天井が、床になったしくみ</h2>
+    <p><span class="badge b-rec">記録あり</span>今の法律（労働基準法32条）が決めているのは、「1日8時間を超えて働かせてはいけない」という上限だけだ。会社の定時は、会社が別に決める。7時間にしている会社もある。</p>
+    <p><span class="badge b-view">考察</span>なのに、多くの会社が定時を上限ぴったりの8時間に合わせた。会社に向けた「ここまで」の線が、社員から見ると「ここまではいろ」の線になる。同じ線を、反対側から読んでいるだけだ。</p>
+    <p>この線を、二つの仕組みが固めている。</p>
+    <h3>一つめ：<br>遅い人ほど、給料が多い。</h3>
+    <p><span class="badge b-rec">記録あり</span>8時間を超えた分には、25%以上の割増がつく。</p>
+    <p><span class="badge b-view">考察</span>基本給が同じ二人が、同じ量の仕事に朝9時から取りかかる。</p>
+    <p>Aさんは、定時の夕方6時に仕上げた。<br>Bさんは、夜8時までかかった。</p>
+    <p>給料が多いのは、Bさんだ。最後の2時間には、割増までつく。</p>
+    <p>では、Aさんが工夫して、夕方4時に仕上げたらどうなるか。</p>
+    <p>「じゃあ、明日の分も頼むよ」</p>
+    <p>基本給は同じ。残業代はゼロ。帰る時刻も、昨日と同じ。増えたのは、こなした仕事の量だけだ。</p>
+    <p class="statement">定時を2時間過ぎれば、<br>その2時間には値段がつく。<br>定時より2時間早く終えても、<br>その2時間は持って帰れない。</p>
+    <h3>二つめ：<br>仕事は、時間に合わせて膨らむ。</h3>
+    <p><span class="badge b-rec">記録あり</span>1955年、イギリスのパーキンソンは「仕事は、与えられた時間をすべて埋めるまで膨らむ」と書いた。</p>
+    <p><span class="badge b-view">考察</span>8時間分の仕事があるから8時間いるのではない。8時間いる決まりだから、会議と確認と報告が8時間分に膨らむ。</p>
+  </section>
+
+  <section>
+    <h2>会社は、<br>何を買っているのか<span class="badge b-view">考察</span></h2>
+    <p class="statement">会社が給料を払っているのは、<br>あなたの「仕事の結果」ではない。<br>あなたの「時間」だ。</p>
+    <p>だから、仕事が早く終わっても帰れない。買われているのは、夕方6時までの時間だからだ。</p>
+    <p>なぜ時間なのか。測るのが楽だからだ。</p>
+    <p>成果は、中身を見ないと測れない。<br>時間は、時計を見れば測れる。</p>
+    <p>工場の時計が、そのままオフィスについてきた。</p>
+  </section>
+
+  <section>
+    <h2>100年前の予言<span class="badge b-rec">記録あり</span></h2>
+    <p>1930年、経済学者ケインズは「100年後の孫の世代は、週15時間働けば足りる」と予言した。根拠はあった。その前の100年で、アメリカの週の労働時間は約69時間から約47時間まで減っていたからだ。</p>
+    <p>予言から、もうすぐ100年。パソコンも、ネットも、AIも来た。それでも1日8時間は、1947年からほとんど動いていない。</p>
+    <p><span class="badge b-view">考察</span>技術が浮かせた時間は、消えたわけではない。「じゃあ、明日の分も」と、膨らんだ会議に吸い込まれている。</p>
+  </section>
+
+  <section>
+    <h2>よく聞く話を、確かめる</h2>
     <details class="myth">
       <summary>
         <span class="badge b-myth" style="align-self:flex-start">検証する話</span>
-        <span class="claim">「日本の8時間労働は、働く人が『時間を短くしてほしい』と求めて実現した」</span>
+        <span class="claim">「日本の8時間は、働く人が『時間を短くして』と求めて実現した」</span>
         <span class="open">タップして検証を見る ↓</span>
       </summary>
       <div class="check">
-        <p>調べてみると、少し違う姿が見えてきます。</p>
-        <ol>
-          <li>1919年に8時間制を始めた川崎造船所では、8時間働いて、それまでの10時間分の日給を払う形でした。</li>
-          <li>労働史の研究では、当時の働く人の要求の中心は、時間を短くすることより<strong>給料を上げること</strong>だったと指摘されています。</li>
-          <li>また「川崎造船所が日本で最初」と言われることがありますが、それより早く8時間制を取り入れた工場があったという研究もあります。</li>
-        </ol>
-        <div class="verdict"><span class="badge b-var">判定</span><b>半分ほんとう。中心にあったのは、お金の交渉</b></div>
-        <p>「8時間」は、時間の話に見えて、実は給料をめぐる交渉の結果でもありました。</p>
+        <div class="verdict"><span class="badge b-var">判定</span><b>半分ほんとう。中心にあったのは、お金だ。</b></div>
+        <p><span class="badge b-rec">記録あり</span>1919年の川崎造船所は、8時間働けば10時間分の日給を払う形だった。当時の要求の中心は、時間より賃上げだったと研究で指摘されている。</p>
+        <p><span class="badge b-view">考察</span>100年前の人たちは、給料を減らさずに2時間を持って帰った。夕方4時に仕上げたAさんは、2時間を持って帰れない。どっちが上手に交渉したかは、言うまでもない。</p>
       </div>
     </details>
   </section>
 
   <section>
-    <div class="sh">
-      <span class="en">IN SHORT</span>
-      <h2>つまり、8時間は<br>「限界」ではなく「着地点」</h2>
-      <p>難しく聞こえますが、話はシンプルです。</p>
-    </div>
-    <div class="ba">
-      <div class="before">
-        <span class="lab">よくある思い込み</span>
-        <ul>
-          <li>人間が集中できるのは8時間まで</li>
-          <li>だから8時間に決まった</li>
-          <li>8時間がいちばん効率がいい</li>
-        </ul>
-      </div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="after">
-        <span class="lab">実際の成り立ち</span>
-        <ul>
-          <li>1日24時間を3つに分けた合言葉</li>
-          <li>働く人と雇う人の、長い交渉の結果</li>
-          <li>それが法律になり、当たり前になった</li>
-        </ul>
-      </div>
-    </div>
-    <p class="plain"><span class="badge b-rec">記録あり</span> 8時間は、研究で「最適」と確かめられた長さではなく、長時間労働をやめさせるための目標として掲げられ、運動と交渉を経て法律になった数字です。</p>
-  </section>
-
-  <section>
-    <div class="sh">
-      <span class="en">WHO BENEFITED</span>
-      <h2>8時間労働が常識になって、<br>得をしたのは誰？</h2>
-      <p><span class="badge b-view">考察</span> ここからは、書き手の見方です。</p>
-    </div>
-    <div class="who">
-      <div>
-        <b>働く側</b>
-        <p>10時間を超える労働から解放され、休む時間と自分の時間を手に入れた。100年以上かけて勝ち取った成果でもある。</p>
-      </div>
-      <div>
-        <b>雇う側</b>
-        <p>フォードの例のように、時間を短くしても生産性と利益は上がった。24時間を8時間ずつ3交代にすれば、工場を止めずに動かし続けることもできる。</p>
-      </div>
-      <div>
-        <b>では、今は？</b>
-        <p>もともとは「これ以上は働かせない」ための上限だった8時間。それが今では、「最低でもここにいる時間」として扱われることも多い。</p>
-      </div>
-    </div>
+    <h2>得をしているのは誰か<span class="badge b-view">考察</span></h2>
+    <p class="statement">悪者はいない。<br>いるのは、楽な物差しだ。</p>
+    <p>雇う側にとって「何時間いたか」は、時計を見ればわかる。「何を生んだか」を測るより、ずっと楽だ。</p>
+    <p>働く側にも安心はある。丸一日考えた企画が会議でボツになっても、その日の給料まではボツにならない。だから両方が手放さない。</p>
+    <p>ただ、その楽な物差しのせいで、速く賢く働く人ほど得をしない。損をしているのは、仕事ができる人だ。</p>
   </section>
 
   <section class="close">
-    <span class="k">THE QUESTION</span>
-    <p>8時間は、もともと「これ以上は働かせない」ために勝ち取られた“上限”でした。</p>
-    <p class="big">仕事が早く終わっても、<br>帰れない。<br>その8時間は、<br>誰のための8時間ですか？</p>
-    <p>上限だったはずの8時間が、いつの間にか「いなければいけない時間」になっていないか。そこに、今の当たり前の正体があるのかもしれません。</p>
+    <h2>最後に</h2>
+    <p>8時間は、100年前の人たちが勝ち取った天井だった。それを床にして毎日踏んでいるのは、今のわたしたちだ。</p>
+    <p class="big">AIで、8時間の仕事が4時間で終わる日が来る。そのとき残りの4時間は、誰のものになっているだろうか。</p>
   </section>
 
   <section>
-    <div class="sh">
-      <span class="en">SOURCES</span>
-      <h2>出典</h2>
-    </div>
+    <h2>出典</h2>
     <ul class="src">
       <li><a href="https://www.todayifoundout.com/?p=5573" target="_blank" rel="noopener">Today I Found Out「Why a Typical Work Day is Eight Hours Long」（ロバート・オーウェン、1886年、フォード）</a></li>
       <li><a href="https://www.ilwu19.com/history/mayday" target="_blank" rel="noopener">ILWU Local 19「History of May Day」（1886年5月1日のストライキ）</a></li>
       <li><a href="https://www.history.com/this-day-in-history/may-1/ford-factory-workers-get-40-hour-week" target="_blank" rel="noopener">HISTORY.com「Ford factory workers get 40-hour week」（1914年・1926年のフォード）</a></li>
       <li><a href="https://www.ilo.org/resource/article/convention-no-1-landmark-workers-rights" target="_blank" rel="noopener">ILO「Convention No. 1: A landmark for workers' rights」</a></li>
       <li><a href="https://www.jil.go.jp/institute/zassi/backnumber/2009/04/pdf/002-005.pdf" target="_blank" rel="noopener">日本労働研究雑誌（2009年4月号）1919年の8時間労働制と労働基準法の成り立ち</a></li>
+      <li>労働基準法 第32条・第36条・第37条（e-Gov法令検索 <a href="https://laws.e-gov.go.jp/law/322AC0000000049" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/322AC0000000049</a>）</li>
+      <li>J.M.ケインズ「孫たちの経済的可能性」（1930年）</li>
+      <li>NBER Working Paper 21713（アメリカのフルタイム週労働時間 1830年約69時間→1930年約47時間）<a href="https://www.nber.org/papers/w21713" target="_blank" rel="noopener">https://www.nber.org/papers/w21713</a></li>
+      <li>C.N.パーキンソン「Parkinson's Law」（The Economist、1955年）</li>
     </ul>
   </section>
 
@@ -381,7 +332,6 @@ a.soon:hover { border-color: var(--terra); }
     yes.setAttribute("aria-pressed", String(v));
     no.setAttribute("aria-pressed", String(!v));
     yes.disabled = true; no.disabled = true;
-    document.getElementById("ansHead").textContent = v ? "答えは × 。科学で決まった数字ではありません。" : "正解です。科学で決まった数字ではありません。";
     document.getElementById("ans").hidden = false;
   }
   yes.addEventListener("click", function () { pick(true); });
