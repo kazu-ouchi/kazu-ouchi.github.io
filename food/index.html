@@ -16,17 +16,17 @@
 <style>
 /* Layout: 明るい陳列室の「食べものの棚」。表紙の絵 → 設問カード → 判定カード（スクショ1枚で完結）。ホームページと同じ色の単一テーマ */
 :root {
-  --paper: #FBF8F2;
-  --card: #FFFFFF;
-  --ink: #2B2A26;
-  --muted: #6B675E;
-  --rule: #E6DFD2;
-  --wash: #F1ECE2;
-  --sage: #6F7F5C;
-  --sage-soft: #E8ECE0;
-  --terra: #B5563A;
-  --terra-soft: #F6E4DD;
-  --brass: #8A6A3E;
+  --paper: #F4F4F0;
+  --card: #FAFAF7;
+  --ink: #161616;
+  --muted: #55534E;
+  --rule: #D9D7D0;
+  --wash: #ECEBE6;
+  --sage: #3C3C38;
+  --sage-soft: #E5E5E1;
+  --terra: #9E2A2B;
+  --terra-soft: #F3E7E5;
+  --brass: #6A6862;
   --mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
   --body: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -69,7 +69,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--terra); outline
   letter-spacing: .16em;
   color: var(--ink);
 }
-.cover .tag span { background: rgba(251, 248, 242, .85); padding: 2px 8px; }
+.cover .tag span { background: rgba(244, 244, 240, .85); padding: 2px 8px; }
 .eyebrow { margin: -6px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--brass); }
 h1 { margin: -8px 0 0; font-family: var(--mincho); font-weight: 800; font-size: clamp(2.3rem, 10.5vw, 3.2rem); line-height: 1.3; letter-spacing: .04em; }
 h1 span { color: var(--terra); }
@@ -146,7 +146,7 @@ h1 span { color: var(--terra); }
 #result { margin-top: 20px; }
 .rcard { background: var(--card); border: 1px solid var(--rule); display: flex; flex-direction: column; }
 .rcard .pic { aspect-ratio: 16 / 9; max-width: 100%; background: var(--wash) url("cover.jpg") center 40% / cover no-repeat; position: relative; }
-.rcard .pic span { position: absolute; top: 10px; left: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; background: rgba(251, 248, 242, .88); padding: 2px 8px; }
+.rcard .pic span { position: absolute; top: 10px; left: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; background: rgba(244, 244, 240, .88); padding: 2px 8px; }
 .rcard .in { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 14px; }
 .card-top { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--brass); }
 .card-top::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
@@ -207,10 +207,10 @@ h1 span { color: var(--terra); }
 
 
 <div class="wrap">
-  <nav class="backbar" aria-label="サイト内の移動"><a href="../room2/index.html">← 食べものの部屋へ</a><span>ROOM 2 ／ 食べもの</span></nav>
+  <nav class="backbar" aria-label="サイト内の移動"><a href="../index.html">← トップページへ</a><span>思考の点検 ／ 食べもの</span></nav>
   <main>
     <section id="start">
-      <div class="cover"><div class="tag"><span>ROOM 2 ／ FOOD</span><span>10 Q</span></div></div>
+      <div class="cover"><div class="tag"><span>思考の点検 ／ 食べもの</span><span>10 Q</span></div></div>
       <p class="eyebrow">全10問 ・ 約3分 ・ ○×で答えるだけ</p>
       <h1>その食の常識、<br><span>本当？</span></h1>
       <p class="lead">毎日口にする食べものの「よく聞く話」を10個集めました。○か×で答えると、あなたの<b>思い込み度</b>と<b>思い込みタイプ</b>がわかります。1問ごとに、仕組みの解説と根拠つき。</p>
@@ -223,7 +223,7 @@ h1 span { color: var(--terra); }
         </ul>
       </div>
       <button type="button" id="startBtn" class="primary">検査をはじめる</button>
-      <p class="byline">作成：Kazu.Ouchi ｜ 魂の構造探究者</p>
+      <p class="byline">作成：Kazu.Ouchi ｜ 構造探究者</p>
     </section>
 
     <section id="quiz" class="panel" hidden>
@@ -285,8 +285,7 @@ h1 span { color: var(--terra); }
       </div>
     </section>
   </main>
-  <a class="homeback" href="../room2/index.html">← 食べものの部屋へ戻る</a>
-  <a class="homeback" href="../index.html" style="border-color:var(--rule);font-weight:500">トップページへ戻る</a>
+  <a class="homeback" href="../index.html">← トップページへ戻る</a>
   <footer class="note">解説は、公的機関の資料や研究報告をもとにした一般的な情報です。持病がある方や食事制限を受けている方は、医師や管理栄養士の指示を優先してください。</footer>
 </div>
 

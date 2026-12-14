@@ -2,476 +2,273 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:title" content="それ、本当にそう？｜本質追究ラボ">
-<meta property="og:description" content="身体・食・健康・社会の「当たり前」を、仕組みと成り立ちから確かめる場所。">
-<meta property="og:image" content="https://kazu-ouchi.github.io/hero.jpg">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>それ、本当にそう？｜本質追究ラボ</title>
-<meta name="description" content="身体・食・健康・社会の「当たり前」を、仕組みから確かめる、本質追究ラボ。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本質追究ラボ｜常識を疑う。その“正解”は、誰の都合か。</title>
+<meta name="description" content="テレビが言う正解にも、それを否定して売られる正解にも。身体・食・暮らし・社会の“当たり前”を、事実と仕組みから解いていく記録。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-/* Layout: 日差しの入る小さな博物館。入口の絵 → いま遊べる展示 → 4つの展示室 → 案内人 → 発信。明るい陳列室の色で統一した単一テーマ */
 :root {
-  --paper: #FBF8F2;
-  --card: #FFFFFF;
-  --ink: #2B2A26;
-  --muted: #6B675E;
-  --rule: #E6DFD2;
-  --wash: #F1ECE2;
-  --sage: #6F7F5C;
-  --sage-soft: #E8ECE0;
-  --terra: #B5563A;
-  --brass: #8A6A3E;
-  --mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
-  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  color-scheme: light;
+  --paper: #f4f4f0;
+  --ink: #161616;
+  --muted: #55534e;
+  --red: #9e2a2b;
+  --rule: 1px solid #d9d7d0;
+  --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+  --edge: max(6vw, (100vw - 1160px) / 2);
+  --space: clamp(72px, 9vw, 132px);
 }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, dl, dd { margin: 0; }
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--body);
-  font-size: 16px;
-  line-height: 1.9;
-  -webkit-text-size-adjust: 100%;
+  font: 500 1rem/1.95 var(--sans);
+  line-break: strict;
 }
-[hidden] { display: none !important; }
-a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
-.gutter {
-  padding-left: max(18px, env(safe-area-inset-left, 0px));
-  padding-right: max(18px, env(safe-area-inset-right, 0px));
-}
-.inner { max-width: 62rem; margin: 0 auto; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+a:hover, summary:hover { color: var(--red); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+header, .heading, .author, .meta, .social, footer, nav { display: flex; align-items: center; }
+header, .heading, .social, footer { justify-content: space-between; }
+header, #first, #records, .inspection, footer { margin-inline: var(--edge); }
+header { padding: clamp(10px, 1.5vw, 22px) 0; border-bottom: 1px solid; font-weight: 700; }
+.brand { font-size: clamp(15px, 4.6vw, 24px); letter-spacing: .06em; }
+nav { gap: clamp(10px, 4vw, 44px); font-size: clamp(11px, 3.25vw, 15px); }
+nav a { padding: 10px 0; }
+h2 { font-size: clamp(22px, 5.65vw, 36px); line-height: 1.45; }
+h1, h3, .rows strong, .name { font-family: var(--serif); font-weight: 800; }
+.accent, .meta b, .checks a::before { color: var(--red); }
 
-/* 上の帯 */
-.topbar { padding-block: 14px; border-bottom: 1px solid var(--rule); background: var(--paper); }
-.topbar .inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.brand { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--ink); text-decoration: none; }
-.topbar nav { display: flex; gap: 18px; font-size: 13px; font-weight: 500; }
-.topbar nav a { text-decoration: none; color: var(--muted); }
-.topbar nav a:hover { color: var(--terra); }
+/* 表紙 */
+.hero { padding: clamp(42px, 6vh, 68px) var(--edge) 30px; }
+.hero::before { content: ""; display: block; width: 48px; height: 2px; background: var(--red); margin-bottom: 24px; }
+h1 { font-size: clamp(34px, 11.25vw, 68px); letter-spacing: -.04em; line-height: 1.3; }
+.hero p { margin-top: 26px; max-width: 28em; }
+.hero a { display: inline-block; padding: 10px 0; margin-top: 10px; font-size: 14px; font-weight: 700; word-spacing: .65em; }
+.photo { overflow: hidden; display: block; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 84% top; transition: scale .6s; }
+.cover > .photo { height: max(110vw, 52svh); max-height: 710px; }
+.cover img { transform: scale(1.32); transform-origin: 75% top; }
+@media (hover:hover) {
+  .photo:hover img, .rows a:hover img { scale: 1.035; }
+}
+#first { padding: 34px 0 var(--space); }
+#first h2, #about h2 { font-size: 16px; letter-spacing: .09em; }
+.meta { margin: 18px 0 12px; gap: 14px; font-size: 14px; font-weight: 700; }
+.meta b { font: 500 22px var(--mono); vertical-align: -2px; }
+.meta::before { content: ""; width: 1px; height: 16px; background: var(--muted); transform: skew(-25deg); order: 1; }
+.meta .category { order: 2; }
+h3 { font-size: clamp(30px, 8.2vw, 48px); line-height: 1.45; letter-spacing: -.025em; }
+h3 span { display: inline-block; }
+article p { margin: 18px 0 26px; max-width: 36em; }
+.button {
+  display: flex; align-items: center; justify-content: space-between;
+  width: min(100%, 360px); padding: 17px 24px;
+  font-weight: 700; background: var(--ink); color: var(--paper);
+  transition: background-color .2s;
+}
+.button:hover { background: var(--red); color: var(--paper); }
+.button span { font: 500 24px/1 var(--sans); }
 
-/* 入口 */
-.gate {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 560px;
-  background: var(--paper) url("hero.jpg") 72% center / cover no-repeat;
-}
-.gate::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(251, 248, 242, .97) 0%, rgba(251, 248, 242, .86) 36%, rgba(251, 248, 242, 0) 66%);
-}
-.gate-text { position: relative; width: 100%; padding-block: 56px; }
-.gate-text .inner { display: flex; flex-direction: column; gap: 14px; }
-.gate-text .inner > * { max-width: 30rem; }
-.eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .18em; color: var(--brass); }
-.brandline { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 3px solid var(--terra); }
-.lab-name { font-family: var(--mincho); font-weight: 800; font-size: clamp(1.2rem, 5vw, 1.45rem); line-height: 1.3; letter-spacing: .12em; color: var(--ink); }
-.lab-sub { font-size: 13.5px; font-weight: 500; line-height: 1.6; letter-spacing: .02em; color: var(--brass); }
-h1 {
-  margin: 0;
-  font-family: var(--mincho);
-  font-weight: 800;
-  font-size: clamp(2.6rem, 10.5vw, 4.4rem);
-  line-height: 1.22;
-  letter-spacing: .04em;
-}
-h1 em { font-style: normal; color: var(--terra); }
-.gate .lead { margin: 0; font-size: 16px; line-height: 1.95; }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 22px;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: .12em;
-  text-decoration: none;
-  transition: background-color .15s;
-}
-.btn:hover { background: var(--terra); }
-.gate .btn { align-self: flex-start; margin-top: 4px; }
+/* 物差し */
+.method { background: var(--ink); color: var(--paper); padding: var(--space) var(--edge); display: grid; gap: 36px; }
+.method h2 { font-size: clamp(26px, 7vw, 44px); margin-bottom: 22px; }
+.method h2 span { display: block; }
+.method p { max-width: 33em; }
+dl { align-self: center; }
+dl div { display: grid; grid-template-columns: 31% 1fr; align-items: baseline; padding: 11px 0; }
+dt { font-weight: 700; }
+dt::before { content: ""; display: inline-block; width: 9px; height: 9px; background: var(--red); margin-right: .65em; vertical-align: .1em; }
+dd { font-size: .94rem; }
 
-/* 区画の見出し */
-section.block { padding-block: 72px 0; }
-.sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 26px; }
-.sec-head .en { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; color: var(--brass); }
-h2 {
-  margin: 0;
-  font-family: var(--mincho);
-  font-weight: 800;
-  font-size: clamp(1.75rem, 6.4vw, 2.4rem);
-  line-height: 1.35;
-  letter-spacing: .04em;
-  text-wrap: balance;
+/* 目次と点検 */
+#records, .inspection { padding-top: var(--space); }
+.heading { flex-wrap: wrap; gap: 8px 24px; margin-bottom: 28px; }
+.caption, .category, .role, footer { font-size: 14px; color: var(--muted); }
+.rows, .checks { border-top: 2px solid; }
+.rows a, .checks a {
+  display: grid; align-items: center; gap: 0 clamp(12px, 3vw, 46px);
+  padding: 22px 0; border-bottom: var(--rule);
 }
-.sec-head p { margin: 4px 0 0; color: var(--muted); max-width: 36rem; }
+.rows a { grid-template-columns: 21% 1fr 24px; grid-template-rows: auto auto; }
+.rows .photo { grid-row: 1 / 3; aspect-ratio: 1; }
+.rows a:last-child img { object-position: center; }
+.rows .number { grid-column: 2; grid-row: 1; font-size: 12px; align-self: end; }
+.rows .number b { font: 500 23px/1 var(--mono); vertical-align: -2px; }
+.rows .category { grid-area: 1 / 2; margin-left: 76px; font-size: 12px; align-self: end; }
+.rows strong { grid-area: 2 / 2; font-size: clamp(17px, 4.7vw, 24px); line-height: 1.55; align-self: start; padding-top: 6px; }
+.rows strong span, .keep { white-space: nowrap; }
+.arrow { width: 100%; height: 1px; background: currentColor; position: relative; }
+.arrow::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
+.rows .arrow { grid-area: 1 / 3 / 3; }
+.inspection p { margin: 16px 0 28px; max-width: 36em; }
+.checks { counter-reset: item; }
+.checks a { grid-template-columns: 12% 1fr 24px; font-size: clamp(18px, 2vw, 24px); font-weight: 700; }
+.checks a::before { counter-increment: item; content: counter(item, decimal-leading-zero); font: 500 .85em var(--mono); }
 
-/* いま遊べる展示 */
-.feature {
-  display: grid;
-  grid-template-columns: 1fr;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  text-decoration: none;
-  color: var(--ink);
-  transition: border-color .2s;
-}
-.feature:hover { border-color: var(--terra); }
-.feature .pic { aspect-ratio: 4 / 3; max-width: 100%; background: var(--wash) url("room-body.jpg") center / cover no-repeat; }
-.feature .body { display: flex; flex-direction: column; gap: 10px; padding: 22px 20px 24px; min-width: 0; }
-.label {
-  align-self: flex-start;
-  padding: 2px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  background: var(--terra);
-  color: #fff;
-}
-.feature h3 { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: clamp(1.5rem, 5.6vw, 2rem); line-height: 1.35; }
-.feature p { margin: 0; color: var(--muted); }
-.feature .meta { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--brass); }
-.feature .go { margin-top: 6px; font-weight: 700; color: var(--terra); letter-spacing: .08em; }
+/* 著者と奥付 */
+#about, .social { width: min(88%, 640px); margin-inline: auto; }
+#about { padding: var(--space) 0 36px; }
+.author { gap: 22px; margin: 18px 0 26px; align-items: baseline; }
+.name { font-size: clamp(36px, 5vw, 54px); letter-spacing: .08em; line-height: 1.4; }
+details { border-block: var(--rule); margin-top: 28px; font-size: .92rem; }
+summary { cursor: pointer; padding: 14px 0; font-weight: 700; }
+ul { padding-left: 1.3rem; margin: 0 0 1rem; }
+.social { padding-bottom: var(--space); font-size: 14px; flex-wrap: wrap; gap: 8px; }
+.social a { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; }
+.social .arrow { width: 18px; transform: rotate(-45deg); }
+footer { border-top: 1px solid var(--ink); padding: 32px 0 48px; gap: 24px; flex-wrap: wrap; font-size: 13px; }
+footer p:first-child { max-width: 46em; }
 
-/* 展示室 */
-.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.room {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background: var(--card);
-  border: 1px solid var(--rule);
+@media (max-width: 359px) {
+  body, dt, dd { font-size: 14px; }
+  .rows .category { margin-left: 62px; }
+  .rows a { grid-template-columns: 19% 1fr 18px; gap: 0 9px; }
 }
-.room .pic { aspect-ratio: 1 / 1; max-width: 100%; background: var(--wash) center / cover no-repeat; }
-.room .body { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 18px; flex: 1; }
-.room .no { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--brass); }
-.room h3 { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: 21px; line-height: 1.4; }
-.room p { margin: 0; font-size: 14.5px; line-height: 1.8; color: var(--muted); }
-.room .go { margin-top: 10px; font-weight: 700; font-size: 14px; color: var(--terra); letter-spacing: .08em; }
-a.room { text-decoration: none; color: var(--ink); transition: border-color .2s; }
-a.room:hover { border-color: var(--terra); }
-.room .state { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { padding: 1px 9px; font-size: 12px; font-weight: 700; }
-.chip.on { background: var(--terra); color: #fff; }
-.chip.off { background: var(--wash); color: var(--muted); }
-.chip.ig { background: var(--sage-soft); color: var(--sage); }
-
-/* 案内人 */
-.guide { display: grid; grid-template-columns: 1fr; gap: 30px; }
-.guide-card { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
-.face {
-  flex: none;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--sage-soft);
-  border: 1px solid var(--rule);
-  font-family: var(--mincho);
-  font-weight: 800;
-  font-size: 28px;
-  color: var(--sage);
+@media (min-width: 740px) {
+  .rows a { grid-template-columns: 12% 10% 1fr 10% 40px; grid-template-rows: auto; }
+  .rows .photo, .rows .number, .rows strong, .rows .category, .rows .arrow { grid-area: auto; align-self: center; margin: 0; padding: 0; }
+  .rows .number b { display: block; font-size: clamp(34px, 4vw, 52px); }
+  .rows strong { font-size: clamp(21px, 2.55vw, 34px); }
+  .rows .category { font-size: 15px; }
+  .checks a { grid-template-columns: 12% 1fr 40px; padding: 28px 0; }
+  .checks a::before { justify-self: center; }
+  dl div { grid-template-columns: 36% 1fr; padding: 16px 0; }
+  dt { font-size: 20px; }
+  dd { font-size: 16px; }
 }
-.guide-name { display: flex; flex-direction: column; min-width: 0; }
-.guide-name b { font-family: var(--mincho); font-weight: 800; font-size: 23px; letter-spacing: .06em; }
-.guide-name span { font-size: 13px; color: var(--muted); }
-.guide-msg { margin: 0; line-height: 2; }
-.guide-msg + .guide-msg { margin-top: 1em; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
-.facts li { padding: 5px 12px; background: var(--card); border: 1px solid var(--rule); font-size: 13.5px; }
-.facts li b { color: var(--brass); margin-right: 6px; }
-.timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
-.timeline li { position: relative; padding: 0 0 22px 22px; }
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: -5px;
-  top: .6em;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1px solid var(--brass);
-}
-.timeline li.now::before { background: var(--terra); border-color: var(--terra); }
-.timeline .yr { display: block; font-family: var(--mono); font-size: 12px; color: var(--brass); font-variant-numeric: tabular-nums; }
-.timeline .what { display: block; font-weight: 700; line-height: 1.6; }
-.timeline .detail { display: block; font-size: 14px; line-height: 1.75; color: var(--muted); }
-
-.guide-quote {
-  margin: 0 0 18px;
-  font-family: var(--mincho);
-  font-weight: 800;
-  font-size: clamp(1.6rem, 6vw, 2.1rem);
-  line-height: 1.45;
-  color: var(--terra);
-}
-.axes { display: flex; flex-direction: column; gap: 12px; }
-.axes-title { margin: 0 0 2px; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--brass); }
-.axis {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 14px 16px;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--sage);
-}
-.axis b { font-family: var(--mincho); font-weight: 800; font-size: 18px; }
-.axis span { font-size: 14.5px; line-height: 1.8; color: var(--muted); }
-.career { margin-top: 6px; border: 1px solid var(--rule); background: var(--wash); }
-.career summary { cursor: pointer; padding: 12px 16px; font-weight: 700; font-size: 14.5px; }
-.career summary:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
-.career ul { margin: 0; padding: 0 16px 14px 34px; font-size: 14px; line-height: 1.9; color: var(--ink); }
-
-/* 発信 */
-.exits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.exit {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 18px;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  text-decoration: none;
-  min-width: 0;
-}
-a.exit:hover { border-color: var(--terra); }
-.exit .t { display: flex; flex-direction: column; min-width: 0; }
-.exit b { font-size: 16px; }
-.exit small { font-family: var(--mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
-.exit .arrow { color: var(--terra); flex: none; }
-.exit.soon { opacity: .6; }
-
-footer { margin-top: 80px; padding-block: 26px 34px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
-footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-
-@media (max-width: 759px) {
-  .gate { min-height: 0; padding-top: 56vw; background-size: 100% auto; background-position: center top; }
-  .gate::before { background: linear-gradient(180deg, rgba(251, 248, 242, 0) 0, rgba(251, 248, 242, 0) 40vw, var(--paper) 62vw); }
-  .gate-text { padding-block: 0 44px; }
-  .topbar nav { gap: 14px; }
-}
-@media (min-width: 760px) {
-  .feature { grid-template-columns: 1.05fr 1fr; }
-  .feature .pic { aspect-ratio: auto; min-height: 320px; }
-  .feature .body { padding: 34px 32px; justify-content: center; }
-  .guide { grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+@media (min-width: 960px) {
+  .cover { display: grid; grid-template-columns: 51% 49%; margin: 44px var(--edge) 0; }
+  .hero { padding: 42px 0; align-self: center; }
+  h1 { font-size: min(6.2vw, 82px); }
+  .hero::before { width: 68px; margin-bottom: 32px; }
+  .hero p { width: 86%; font-size: 17px; margin-top: 34px; }
+  .cover > .photo { height: auto; max-height: none; position: relative; }
+  .cover img { position: absolute; }
+  #first { padding-top: 48px; }
+  article { display: grid; grid-template-columns: 51% 1fr; align-items: start; }
+  .meta { grid-area: 1 / 1; }
+  h3 { grid-area: 2 / 1 / 4; font-size: min(3.75vw, 50px); }
+  h3 span { display: block; }
+  article p { grid-area: 1 / 2 / 3; margin: 18px 0 24px; }
+  .button { grid-area: 3 / 2; width: 280px; }
+  .method { grid-template-columns: 1.15fr 1fr; gap: 8vw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .feature { transition: none; }
+  .photo img, .button { transition: none; }
 }
 </style>
 </head>
 <body>
-
-
-<div class="topbar gutter">
-  <div class="inner">
-    <a class="brand" href="#top">KAZU.OUCHI</a>
-    <nav aria-label="ページ内の移動">
-      <a href="#rooms">展示室</a>
-      <a href="#guide">案内人</a>
-      <a href="#follow">発信</a>
-    </nav>
-  </div>
-</div>
-
-<header class="gate" id="top">
-  <div class="gate-text gutter">
-    <div class="inner">
-      <div class="brandline">
-        <span class="lab-name">本質追究ラボ</span>
-        <span class="lab-sub">身体・食・健康・社会の“当たり前”を問い直す</span>
-      </div>
-      <h1>それ、<br>本当に<em>そう？</em></h1>
-      <p class="lead">世間の「当たり前」は、誰にとっての当たり前なのか。よく聞く常識を、仕組みと成り立ちから確かめる場所です。</p>
-      <a class="btn" href="#now">展示を見る <span aria-hidden="true">↓</span></a>
-    </div>
-  </div>
+<header>
+  <div class="brand">本質追究ラボ</div>
+  <nav><a href="#records">記録を読む</a><a href="#about">この場所について</a></nav>
 </header>
-
 <main>
-  <section class="block gutter" id="now">
-    <div class="inner">
-      <div class="sec-head">
-        <span class="en">NEW</span>
-        <h2>新しい展示</h2>
-      </div>
-      <a class="feature" href="work/index.html">
-        <div class="pic" role="img" aria-label="タイムカードの打刻機、3つ並んだ砂時計、工場の模型が並ぶ展示台" style="background-image:url('work/hero.jpg')"></div>
-        <div class="body">
-          <span class="label">新しい展示</span>
-          <h3>仕事はなぜ、1日8時間なの？</h3>
-          <p>朝9時から夕方6時まで。今では当たり前のこの長さは、いつ、誰が、なぜ決めたのか。始まりと、得をしたのは誰かをたどります。</p>
-          <span class="meta">ROOM 4 ／ 社会の裏側 ／ 展示 02</span>
-          <span class="go">展示を見る →</span>
-        </div>
+  <div class="cover">
+  <section class="hero">
+    <h1>常識を疑う。<br>
+その“正解”は、<br>誰の都合か<span class="accent">。</span></h1>
+    <div>
+      <p>テレビが言う正解にも、<span class="keep">それを否定して売られる正解にも。</span><span class="keep">身体・食・暮らし・社会</span>の<span class="keep">“当たり前”</span>を、<span class="keep">事実と仕組みから解いていく記録。</span></p>
+      <a class="link" href="#first">最初の記録を読む ↓</a>
+    </div>
+  </section>
+
+  <div class="photo"><img src="work/hero.jpg" alt="" fetchpriority="high"></div>
+  </div>
+
+  <section id="first">
+    <h2>まず、この一本</h2>
+    <article>
+      <div class="meta"><span class="number">記録 <b>02</b></span><span class="category">社会</span></div>
+      <h3>仕事はなぜ、<span>1日8時間なの？</span></h3>
+      <p>朝9時から夕方6時まで。この長さは、身体が決めたのか、誰かが決めたのか。年表と記録から、働く一日の成り立ちをたどる。</p>
+      <a class="button" href="work/index.html">この記録を読む <span>→</span></a>
+    </article>
+  </section>
+
+  <section class="method">
+    <div>
+      <h2>どちらの“正解”にも、<span>同じ物差しを当てる。</span></h2>
+      <p>世間の常識をそのまま信じるのも、その反動で極端な裏話や高額な健康商品に飛びつくのも、判断を誰かに預けている点では同じ。ここでは、どちらの話にも同じ物差しを当てる。</p>
+    </div>
+    <dl>
+      <div><dt>記録あり</dt><dd>資料で確かめられること</dd></div>
+      <div><dt>諸説あり</dt><dd>有力だが、説のひとつ</dd></div>
+      <div><dt>俗説</dt><dd>根拠が見つからない話</dd></div>
+      <div><dt>考察</dt><dd>ここからは、書き手の見方</dd></div>
+    </dl>
+  </section>
+
+  <section id="records">
+    <div class="heading">
+      <h2>解いてきた“当たり前”</h2>
+      <p class="caption">公開済みの記録を、新しい順に。</p>
+    </div>
+    <div class="rows">
+      <a href="work/index.html">
+        <span class="photo"><img src="work/hero.jpg" alt="" loading="lazy"></span>
+        <span class="number">記録 <b>02</b></span>
+        <strong>仕事はなぜ、<span>1日8時間なの？</span></strong>
+        <span class="category">社会</span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+      <a href="origins/index.html">
+        <span class="photo"><img src="origins/hero.jpg" alt="" loading="lazy"></span>
+        <span class="number">記録 <b>01</b></span>
+        <strong>1日3食は、いつから？</strong>
+        <span class="category">食・社会</span>
+        <span class="arrow" aria-hidden="true"></span>
       </a>
     </div>
   </section>
 
-  <section class="block gutter" id="rooms">
-    <div class="inner">
-      <div class="sec-head">
-        <span class="en">ROOMS</span>
-        <h2>5つの展示室</h2>
-        <p>気になる部屋から、のぞいてみてください。展示は少しずつ増えていきます。</p>
-      </div>
-      <div class="rooms">
-        <a class="room is-link" href="room1/index.html">
-          <div class="pic" style="background-image:url('room-body.jpg')"></div>
-          <div class="body">
-            <span class="no">ROOM 1</span>
-            <h3>身体の部屋</h3>
-            <p>動き、姿勢、こり、運動、ストレッチ。身体の「当たり前」を仕組みから。</p>
-            <div class="state"><span class="chip on">○×診断 公開中</span><span class="chip off">姿勢タイプ診断 準備中</span></div>
-            <span class="go">入る →</span>
-          </div>
-        </a>
-        <a class="room is-link" href="room2/index.html">
-          <div class="pic" style="background-image:url('room-food.jpg')"></div>
-          <div class="body">
-            <span class="no">ROOM 2</span>
-            <h3>食べものの部屋</h3>
-            <p>朝食、塩、加工食品。毎日口にするものの、よく聞く話を確かめる。</p>
-            <div class="state"><span class="chip on">○×診断 公開中</span><span class="chip ig">Instagramで発信中</span></div>
-            <span class="go">入る →</span>
-          </div>
-        </a>
-        <a class="room is-link" href="room3/index.html">
-          <div class="pic" style="background-image:url('room-sleep.jpg')"></div>
-          <div class="body">
-            <span class="no">ROOM 3</span>
-            <h3>眠りと暮らしの部屋</h3>
-            <p>睡眠、入浴、光、習慣。暮らしの中にある、身体への影響を考える。</p>
-            <div class="state"><span class="chip on">○×診断 公開中</span></div>
-            <span class="go">入る →</span>
-          </div>
-        </a>
-        <a class="room is-link" href="room4/index.html">
-          <div class="pic" style="background-image:url('room-society.jpg')"></div>
-          <div class="body">
-            <span class="no">ROOM 4</span>
-            <h3>社会の裏側の部屋</h3>
-            <p>制度、ルール、常識。ツッコミづらい「社会の当たり前」が、なぜそうなっているのかを掘る。</p>
-            <div class="state"><span class="chip on">展示 2つ公開中</span></div>
-            <span class="go">入る →</span>
-          </div>
-        </a>
-        <div class="room">
-          <div class="pic" style="background-image:url('room-think.jpg')"></div>
-          <div class="body">
-            <span class="no">ROOM 5</span>
-            <h3>考える部屋</h3>
-            <p>みんなの「それ、本当にそう？」に答える質問コーナーと、じっくり掘り下げた読み物。</p>
-            <div class="state"><span class="chip off">質問コーナー 準備中</span><span class="chip off">note 準備中</span></div>
-          </div>
-        </div>
+  <section class="inspection">
+    <h2>自分の“当たり前”を点検する</h2>
+    <div>
+      <p>正解を当てるクイズではない。自分がどの常識を無意識に飲み込んでいるかを、<span class="keep">2分で確かめる道具。</span></p>
+      <div class="checks">
+        <a href="body/index.html">身体の点検<span class="arrow" aria-hidden="true"></span></a>
+        <a href="food/index.html">食べものの点検<span class="arrow" aria-hidden="true"></span></a>
+        <a href="sleep/index.html">眠りと暮らしの点検<span class="arrow" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
 
-  <section class="block gutter" id="guide">
-    <div class="inner">
-      <div class="sec-head">
-        <span class="en">YOUR GUIDE</span>
-        <h2>案内人について</h2>
-      </div>
-      <div class="guide">
-        <div>
-          <div class="guide-card">
-            <div class="face" aria-hidden="true">K</div>
-            <div class="guide-name">
-              <b>Kazu.Ouchi</b>
-              <span>魂の構造探究者</span>
-            </div>
-          </div>
-          <p class="guide-quote">世間の当たり前は、<br>誰にとっての当たり前？</p>
-          <p class="guide-msg">気になったら、とことん調べないと気が済まない性分です。身体の現場に20年以上立ち、子どもから高齢者まで向き合う中で、「よく聞く常識」がその人には合っていない場面に何度も出会いました。</p>
-          <p class="guide-msg">そこから疑う対象は、身体だけでなく、食、健康、そして社会の仕組みへ。誰が、いつ、なぜその「当たり前」を決めたのか。言いづらいことも含めて、成り立ちから掘り下げて、ここに並べていきます。</p>
-        </div>
-        <div class="axes">
-          <p class="axes-title">探究の3つの軸</p>
-          <div class="axis">
-            <b>現場の目</b>
-            <span>20年以上、子どもから高齢者まで、たくさんの身体を実際に見てきた経験。</span>
-          </div>
-          <div class="axis">
-            <b>調べ尽くす癖</b>
-            <span>聞いた話で終わらせず、研究や一次情報まで自分で確かめる、筋金入りのオタク気質。</span>
-          </div>
-          <div class="axis">
-            <b>構造で見る目</b>
-            <span>答えそのものより、「なぜそうなったのか」という成り立ちと仕組みを見る。</span>
-          </div>
-          <details class="career">
-            <summary>現場での経歴と資格</summary>
-            <ul>
+  <section id="about">
+    <h2>書いている人</h2>
+    <div>
+      <div class="author"><span class="name">Kazu.Ouchi</span><span class="role">構造探究者</span></div>
+      <p>運動指導と施術の現場に20年以上。身体の不調も、世間の常識も、たいてい“余計な足し算”から起きている。それが現場で見てきた結論だ。肩書きで上から教えるつもりはない。歴史と現場の事実を照らし合わせ、仕組みがわかって面白くなるところまで解いて、ここに置いていく。</p>
+      <details>
+        <summary>経歴と資格</summary>
+        <ul>
               <li>大手スポーツクラブで約13年（運動指導・店舗運営・人材育成）</li>
               <li>医療と連携したメディカルフィットネスで約4年</li>
               <li>パーソナルストレッチサロンを開業・経営</li>
               <li>子どもから高齢者まで、幅広い年代を指導</li>
               <li>資格：NSCA-CPT ／ CSCS</li>
-              <li>AEDによる救命で、消防署から感謝状を2回受賞</li>
+              <li>AEDによる救命の経験あり</li>
             </ul>
-          </details>
-        </div>
-      </div>
+      </details>
     </div>
   </section>
 
-  <section class="block gutter" id="follow">
-    <div class="inner">
-      <div class="sec-head">
-        <span class="en">FOLLOW</span>
-        <h2>展示の外でも</h2>
-        <p>新しい展示ができたら、Instagramでお知らせします。</p>
-      </div>
-      <div class="exits">
-        <a class="exit" href="https://www.instagram.com/kazu.nature_soul/" target="_blank" rel="noopener">
-          <span class="t"><b>Instagram</b><small>@kazu.nature_soul</small></span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-        <div class="exit soon">
-          <span class="t"><b>note</b><small>準備中</small></span>
-          <span class="arrow" aria-hidden="true">・</span>
-        </div>
-      </div>
-    </div>
+  <section class="social">
+    <p>新しい記録ができたら、Instagramで知らせる。</p>
+    <a class="link" href="https://www.instagram.com/kazu.nature_soul/" target="_blank" rel="noopener">Instagram<span class="arrow" aria-hidden="true"></span></a>
   </section>
 </main>
-
-<footer class="gutter">
-  <div class="inner">
-    <span>© 2026 Kazu.Ouchi</span>
-    <span>掲載内容は一般的な情報です。痛みや持病がある場合は、医師や専門家にご相談ください。</span>
-  </div>
+<footer>
+  <p>ここにあるのは、歴史・仕組み・体験をもとにした検証と考察の記録です。医療の助言ではありません。身体のことで迷ったら専門家にも相談したうえで、最後はご自身の頭で決めてください。</p>
+  <p>© 本質追究ラボ</p>
 </footer>
-<script>
-(function () {
-  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
-  function top() { if (!location.hash) window.scrollTo(0, 0); }
-  top();
-  window.addEventListener("load", top);
-  window.addEventListener("pageshow", top);
-})();
-</script>
 <script>
 window.kzTrack = function (path, title) {
   try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) {}

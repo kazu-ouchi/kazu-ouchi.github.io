@@ -9,27 +9,27 @@
 .backbar a { padding: 6px 0; }
 </style>
 <title>1日3食は、いつから？</title>
-<meta name="description" content="「1日3食」は、身体の当たり前？ それとも時代の当たり前？ 始まりと、得をしたのは誰かをたどる展示。">
+<meta name="description" content="「1日3食」は、身体の当たり前？ それとも時代の当たり前？ 始まりと、得をしたのは誰かをたどる記録。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* Layout: 社会の裏側の部屋・展示01。絵 → 問いかけ（1タップ）→ 年表 → 俗説の検証 → 得をしたのは誰か → 問い返し → 出典。根拠の確かさを札（バッジ）で示す。明るい陳列室の単一テーマ */
 :root {
-  --paper: #FBF8F2;
-  --card: #FFFFFF;
-  --ink: #2B2A26;
-  --muted: #6B675E;
-  --rule: #E6DFD2;
-  --wash: #F1ECE2;
-  --slate: #3F5466;
-  --slate-soft: #E3E9EE;
-  --sage: #6F7F5C;
-  --sage-soft: #E8ECE0;
-  --terra: #B5563A;
-  --terra-soft: #F6E4DD;
-  --brass: #8A6A3E;
-  --brass-soft: #F2EADB;
+  --paper: #F4F4F0;
+  --card: #FAFAF7;
+  --ink: #161616;
+  --muted: #55534E;
+  --rule: #D9D7D0;
+  --wash: #ECEBE6;
+  --slate: #2F2F2C;
+  --slate-soft: #D9D9D5;
+  --sage: #3C3C38;
+  --sage-soft: #E5E5E1;
+  --terra: #9E2A2B;
+  --terra-soft: #F3E7E5;
+  --brass: #6A6862;
+  --brass-soft: #ECEBE6;
   --mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
   --body: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -72,7 +72,7 @@ section { display: flex; flex-direction: column; gap: 16px; }
   font-size: 11px;
   letter-spacing: .14em;
 }
-.hero .tag span { background: rgba(251, 248, 242, .88); padding: 2px 8px; }
+.hero .tag span { background: rgba(244, 244, 240, .88); padding: 2px 8px; }
 .head { gap: 12px; margin-top: -32px; }
 .eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--brass); }
 h1 { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: clamp(2.3rem, 10vw, 3.4rem); line-height: 1.25; letter-spacing: .04em; }
@@ -160,8 +160,8 @@ h2 { margin: 0; font-family: var(--mincho); font-weight: 800; font-size: clamp(1
 @media (min-width: 640px) { .who { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* 問い返し */
-.close { background: var(--ink); color: var(--paper); padding: 30px 22px; display: flex; flex-direction: column; gap: 12px; }
-.close .k { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: #CDBB98; }
+.close { background: var(--wash); color: var(--ink); padding: 30px 22px; display: flex; flex-direction: column; gap: 12px; }
+.close .k { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--muted); }
 .close p { margin: 0; }
 .close .big { font-family: var(--mincho); font-weight: 800; font-size: clamp(1.45rem, 6vw, 1.9rem); line-height: 1.6; }
 
@@ -196,10 +196,10 @@ a.soon:hover { border-color: var(--terra); }
 
 
 <div class="wrap">
-  <nav class="backbar" aria-label="サイト内の移動"><a href="../room4/index.html">← 社会の裏側の部屋へ</a><span>ROOM 4 ／ 社会の裏側</span></nav>
+  <nav class="backbar" aria-label="サイト内の移動"><a href="../index.html#records">← 記録の一覧へ</a><span>記録 01 ／ 食・社会</span></nav>
   <header>
     <div class="hero" role="img" aria-label="お膳、古い時計、昔のトースター、現代の皿が年表のように並ぶ展示台">
-      <div class="tag"><span>ROOM 4 ／ 社会の裏側</span><span>展示 01</span></div>
+      <div class="tag"><span>記録 01 ／ 食・社会</span></div>
     </div>
   </header>
 
@@ -211,7 +211,7 @@ a.soon:hover { border-color: var(--terra); }
       <li><span class="badge b-rec">記録あり</span>資料で確かめられること</li>
       <li><span class="badge b-var">諸説あり</span>有力だが説のひとつ</li>
       <li><span class="badge b-myth">俗説</span>根拠が見つからない話</li>
-      <li><span class="badge b-view">考察</span>案内人の見方</li>
+      <li><span class="badge b-view">考察</span>書き手の見方</li>
     </ul>
   </section>
 
@@ -315,7 +315,7 @@ a.soon:hover { border-color: var(--terra); }
     <div class="sh">
       <span class="en">WHO BENEFITED</span>
       <h2>1日3食が常識になって、<br>得をしたのは誰？</h2>
-      <p><span class="badge b-view">考察</span> ここからは、案内人の見方です。</p>
+      <p><span class="badge b-view">考察</span> ここからは、書き手の見方です。</p>
     </div>
     <div class="who">
       <div>
@@ -356,12 +356,12 @@ a.soon:hover { border-color: var(--terra); }
 
   <section class="next">
     <a class="btn" href="https://www.instagram.com/kazu.nature_soul/" target="_blank" rel="noopener">Instagramで続きを見る</a>
-    <a class="soon" href="../work/index.html"><b>次の展示</b>　仕事はなぜ、1日8時間なの？ →</a>
+    <a class="soon" href="../work/index.html"><b>次の記録</b>　仕事はなぜ、1日8時間なの？ →</a>
   </section>
 
-  <a class="homeback" href="../room4/index.html">← 社会の裏側の部屋へ戻る</a>
+  <a class="homeback" href="../index.html#records">← 記録の一覧へ戻る</a>
   <a class="homeback" href="../index.html" style="border-color:var(--rule);font-weight:500">トップページへ戻る</a>
-  <footer class="note">© 2026 Kazu.Ouchi ｜ 歴史には諸説があります。新しい資料が見つかれば、展示を更新します。</footer>
+  <footer class="note">© 2026 Kazu.Ouchi ｜ 歴史には諸説があります。新しい資料が見つかれば、記録を更新します。</footer>
 </div>
 
 <script>
