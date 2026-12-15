@@ -7,160 +7,130 @@
 <meta name="description" content="テレビが言う正解にも、それを否定して売られる正解にも。身体・食・暮らし・社会の“当たり前”を、事実と仕組みから解いていく記録。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Shippori+Mincho+B1:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400&display=swap">
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&display=swap");
 :root {
-  --paper: #f4f4f0;
-  --ink: #161616;
-  --muted: #55534e;
-  --red: #9e2a2b;
-  --rule: 1px solid #d9d7d0;
-  --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-  --mono: "IBM Plex Mono", monospace;
-  --edge: max(6vw, (100vw - 1160px) / 2);
-  --space: clamp(72px, 9vw, 132px);
+  --paper:#F6F4EF;
+  --ink:#141414;
+  --red:#B23A2E;
+  --rule:#14141465;
+  --edge:max(6vw, (100vw - 1190px)/2);
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --mono:"IBM Plex Mono","Zen Kaku Gothic New",monospace;
 }
-* { box-sizing: border-box; }
-body, h1, h2, h3, p, dl, dd { margin: 0; }
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font: 500 1rem/1.95 var(--sans);
-  line-break: strict;
+* { box-sizing:border-box }
+body,h1,h2,h3,p,dl,dd,ul { margin:0 }
+body { background:var(--paper); color:var(--ink); font:400 clamp(15px,1.2vw,18px)/1.9 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif; line-break:strict }
+img { display:block; width:100%; height:auto }
+a { color:inherit; text-decoration:none }
+a:focus-visible,summary:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+nav a:hover,.rows a:hover strong,summary:hover,.social a:hover,.hero a:hover { text-decoration:underline 1px; text-underline-offset:.32em }
+h1,h2,h3,.brand,strong,dt,.name { font:600 1em/1.4 var(--serif) }
+.keep,h3 span,strong span { display:inline-block }
+header,nav,.author,footer { display:flex; align-items:center }
+header,footer { justify-content:space-between; padding-inline:var(--edge) }
+header { padding-block:clamp(12px,1.25vw,22px); border-bottom:1px solid }
+.brand { font-size:clamp(17px,1.65vw,28px); letter-spacing:.09em }
+nav { font-size:clamp(12px,1vw,16px); gap:3.4vw }
+nav a { padding:7px 0 }
+.hero { position:relative; overflow:hidden }
+.plate { position:relative; overflow:hidden }
+.puppet,h1 { position:absolute }
+h1 { white-space:nowrap; line-height:1.33; letter-spacing:-.045em; font-weight:700 }
+h1>span,.method h2 span,h3 span { display:block }
+h1>span:nth-child(2) { font-size:.80em; letter-spacing:-.06em }
+.accent { display:inline-block; overflow:hidden; vertical-align:baseline; width:.57em; height:.57em; margin-left:.09em; color:transparent; background:var(--red); border-radius:50% }
+.lead { padding:4vw var(--edge) 9vw; line-height:1.75; font-size:clamp(14px,3.95vw,18px) }
+.lead p .keep:first-child { display:block }
+.link { display:inline-flex; align-items:center; gap:1em; font-weight:600; font-size:clamp(14px,1.15vw,18px); margin-top:1.45em }
+.hero .link { color:var(--red); gap:.55em }
+.arrow { display:inline-block; color:var(--red); font:400 1.28em/1 var(--serif); transition:transform .2s }
+a:hover .arrow { transform:translateX(3px) }
+.hero a:hover .arrow { transform:translateY(3px) }
+#first h2,#about h2,.meta,.number,.category,.caption,.role,footer { font:400 clamp(12px,.98vw,16px)/1.7 var(--mono); letter-spacing:.06em }
+#first h2 { display:flex; align-items:center; gap:1em; margin:0 var(--edge) 1.25em; font:600 clamp(18px,1.65vw,27px)/1.5 var(--serif) }
+#first h2::after { content:""; flex:1; height:1px; background:var(--ink) }
+article img { width:100%; height:68vw; object-fit:cover }
+.copy,#about,.social,footer { background:var(--ink); color:var(--paper); padding-inline:var(--edge) }
+.copy { padding-block:9vw 15vw }
+.meta,.role,#about h2,footer { color:#cccac5 }
+h3 { font-size:clamp(32px,9.3vw,64px); line-height:1.32; margin:.4em 0 .55em }
+.copy .link { background:var(--red); padding:.85em 1.5em; color:white }
+.copy .arrow { color:inherit }
+.copy a:hover { background:var(--paper); color:var(--ink) }
+.method,#records,.inspection,#about { position:relative; padding:clamp(76px,8vw,126px) var(--edge) }
+.method::before,#records::before,.inspection::before,#about::before { content:""; position:absolute; width:2px; height:72px; left:calc(50% - 1px); top:-36px; background:var(--red) }
+h2 { font-size:clamp(23px,6.9vw,48px); letter-spacing:-.035em; margin-bottom:.7em }
+.method h2 { font-size:clamp(24px,7.75vw,52px) }
+.method p,.inspection p { margin-bottom:2em }
+dl,.rows { border-bottom:1px solid var(--rule) }
+dl div,.rows a { display:grid; align-items:center; border-top:1px solid var(--rule); padding:1.05em 0 }
+dl div { grid-template-columns:37% 1fr }
+dt,strong { font-size:clamp(16px,4.5vw,23px) }
+dt::before { content:""; display:inline-block; background:var(--red); width:.54em; height:.54em; margin-right:.6em; vertical-align:.08em }
+dd { font-size:clamp(13px,3.58vw,17px) }
+#records,.inspection { border-top:1px solid }
+.heading { margin-bottom:2em }
+.heading h2 { margin-bottom:.32em }
+#records a { grid-template-columns:24% auto 1fr auto; gap:.4em .75em }
+#records img { grid-area:1/1/3/2; aspect-ratio:1; object-fit:cover }
+#records strong { grid-area:2/2/3/4; align-self:start; font-size:clamp(16px,4.35vw,26px) }
+#records .number,#records .category { align-self:end }
+#records .category { grid-area:1/3 }
+#records .arrow { grid-area:1/4/3; font-size:1.45em }
+.inspection h2 { font-size:clamp(20px,6.3vw,46px) }
+.inspection a { grid-template-columns:11% 1fr auto auto; gap:.45em }
+.category { white-space:nowrap }
+#about { padding-bottom:2.4em }
+.author { gap:1em; align-items:baseline; margin-bottom:1.2em; flex-wrap:wrap }
+.name { font-size:clamp(32px,8vw,66px) }
+details { margin-top:1.4em; font-size:.93em }
+summary { width:fit-content; cursor:pointer; padding-block:.4em }
+summary::marker { color:var(--red) }
+ul { padding-left:1.25em; margin-top:1em }
+.social { padding-block:2em 4em; font-size:.93em }
+.social a { margin-top:.6em }
+footer { border-top:1px solid #ffffff47; padding-block:2em 3em; gap:2em; flex-wrap:wrap }
+footer p:first-child { max-width:55em }
+@media(max-width:370px) {
+  nav { gap:9px; font-size:11px }
+  .brand { font-size:15px; letter-spacing:.04em }
+  .inspection strong { font-size:15px }
+  .category { font-size:11px }
 }
-p { text-wrap: pretty; }
-a { color: inherit; text-decoration: none; }
-a:hover, summary:hover { color: var(--red); }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-header, .heading, .author, .meta, .social, footer, nav { display: flex; align-items: center; }
-header, .heading, .social, footer { justify-content: space-between; }
-header, #first, #records, .inspection, footer { margin-inline: var(--edge); }
-header { padding: clamp(10px, 1.5vw, 22px) 0; border-bottom: 1px solid; font-weight: 700; }
-.brand { font-size: clamp(15px, 4.6vw, 24px); letter-spacing: .06em; }
-nav { gap: clamp(10px, 4vw, 44px); font-size: clamp(11px, 3.25vw, 15px); }
-nav a { padding: 10px 0; }
-h2 { font-size: clamp(22px, 5.65vw, 36px); line-height: 1.45; }
-h1, h3, .rows strong, .name { font-family: var(--serif); font-weight: 800; }
-.accent, .meta b, .checks a::before { color: var(--red); }
+@media(min-width:760px) {
+  .lead { position:absolute; font-size:clamp(14px,1.25vw,21px); padding:0 }
+  .hero { margin-bottom:5vw }
+  article { margin:auto; max-width:1500px }
+  article img { height:auto }
+  .copy { display:grid; grid-template-columns:1fr 44%; gap:1em 4%; padding:4vw min(6vw,110px) 6vw }
+  .meta { grid-column:1/-1 }
+  h3 { grid-row:2/4; margin:0; font-size:min(5.1vw,82px) }
+  .copy .link { justify-self:start; align-self:start; margin-top:0 }
+  .method,.inspection>div,#about>div { display:grid; grid-template-columns:46% 48%; justify-content:space-between; align-items:center }
+  .method h2 { font-size:min(3.65vw,49px) }
+  .method p,.inspection p { margin:0 }
+  .heading { display:flex; justify-content:space-between; align-items:baseline }
+  #records a { grid-template-columns:16% 5% 1fr auto auto; gap:3% }
+  #records img,#records strong,#records .category,#records .number,#records .arrow { grid-area:auto; align-self:center }
+  #records img { aspect-ratio:1.18 }
+  #records strong { font-size:min(2.6vw,36px) }
+  #about>div { align-items:start }
+  .author { flex-direction:column; gap:.2em }
+  details { grid-column:2 }
+  .social { padding-left:calc(var(--edge) + (100% - 2 * var(--edge)) * .52) }
+}
+@media(prefers-reduced-motion:reduce) { .arrow { transition:none } }
 
-/* 表紙 */
-.hero { padding: clamp(42px, 6vh, 68px) var(--edge) 30px; }
-.hero::before { content: ""; display: block; width: 48px; height: 2px; background: var(--red); margin-bottom: 24px; }
-h1 { font-size: clamp(34px, 11.25vw, 68px); letter-spacing: -.04em; line-height: 1.3; }
-.hero p { margin-top: 26px; max-width: 28em; }
-.hero a { display: inline-block; padding: 10px 0; margin-top: 10px; font-size: 14px; font-weight: 700; word-spacing: .65em; }
-.photo { overflow: hidden; display: block; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 84% top; transition: scale .6s; }
-.cover > .photo { height: max(110vw, 52svh); max-height: 710px; }
-.cover img { transform: scale(1.32); transform-origin: 75% top; }
-@media (hover:hover) {
-  .photo:hover img, .rows a:hover img { scale: 1.035; }
-}
-#first { padding: 34px 0 var(--space); }
-#first h2, #about h2 { font-size: 16px; letter-spacing: .09em; }
-.meta { margin: 18px 0 12px; gap: 14px; font-size: 14px; font-weight: 700; }
-.meta b { font: 500 22px var(--mono); vertical-align: -2px; }
-.meta::before { content: ""; width: 1px; height: 16px; background: var(--muted); transform: skew(-25deg); order: 1; }
-.meta .category { order: 2; }
-h3 { font-size: clamp(30px, 8.2vw, 48px); line-height: 1.45; letter-spacing: -.025em; }
-h3 span { display: inline-block; }
-article p { margin: 18px 0 26px; max-width: 36em; }
-.button {
-  display: flex; align-items: center; justify-content: space-between;
-  width: min(100%, 360px); padding: 17px 24px;
-  font-weight: 700; background: var(--ink); color: var(--paper);
-  transition: background-color .2s;
-}
-.button:hover { background: var(--red); color: var(--paper); }
-.button span { font: 500 24px/1 var(--sans); }
-
-/* 物差し */
-.method { background: var(--ink); color: var(--paper); padding: var(--space) var(--edge); display: grid; gap: 36px; }
-.method h2 { font-size: clamp(26px, 7vw, 44px); margin-bottom: 22px; }
-.method h2 span { display: block; }
-.method p { max-width: 33em; }
-dl { align-self: center; }
-dl div { display: grid; grid-template-columns: 31% 1fr; align-items: baseline; padding: 11px 0; }
-dt { font-weight: 700; }
-dt::before { content: ""; display: inline-block; width: 9px; height: 9px; background: var(--red); margin-right: .65em; vertical-align: .1em; }
-dd { font-size: .94rem; }
-
-/* 目次と点検 */
-#records, .inspection { padding-top: var(--space); }
-.heading { flex-wrap: wrap; gap: 8px 24px; margin-bottom: 28px; }
-.caption, .category, .role, footer { font-size: 14px; color: var(--muted); }
-.rows, .checks { border-top: 2px solid; }
-.rows a, .checks a {
-  display: grid; align-items: center; gap: 0 clamp(12px, 3vw, 46px);
-  padding: 22px 0; border-bottom: var(--rule);
-}
-.rows a { grid-template-columns: 21% 1fr 24px; grid-template-rows: auto auto; }
-.rows .photo { grid-row: 1 / 3; aspect-ratio: 1; }
-.rows a:last-child img { object-position: center; }
-.rows .number { grid-column: 2; grid-row: 1; font-size: 12px; align-self: end; }
-.rows .number b { font: 500 23px/1 var(--mono); vertical-align: -2px; }
-.rows .category { grid-area: 1 / 2; margin-left: 76px; font-size: 12px; align-self: end; }
-.rows strong { grid-area: 2 / 2; font-size: clamp(17px, 4.7vw, 24px); line-height: 1.55; align-self: start; padding-top: 6px; }
-.rows strong span, .keep { white-space: nowrap; }
-.arrow { width: 100%; height: 1px; background: currentColor; position: relative; }
-.arrow::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
-.rows .arrow { grid-area: 1 / 3 / 3; }
-.inspection p { margin: 16px 0 28px; max-width: 36em; }
-.checks { counter-reset: item; }
-.checks a { grid-template-columns: 12% 1fr 24px; font-size: clamp(18px, 2vw, 24px); font-weight: 700; }
-.checks a::before { counter-increment: item; content: counter(item, decimal-leading-zero); font: 500 .85em var(--mono); }
-
-/* 著者と奥付 */
-#about, .social { width: min(88%, 640px); margin-inline: auto; }
-#about { padding: var(--space) 0 36px; }
-.author { gap: 22px; margin: 18px 0 26px; align-items: baseline; }
-.name { font-size: clamp(36px, 5vw, 54px); letter-spacing: .08em; line-height: 1.4; }
-details { border-block: var(--rule); margin-top: 28px; font-size: .92rem; }
-summary { cursor: pointer; padding: 14px 0; font-weight: 700; }
-ul { padding-left: 1.3rem; margin: 0 0 1rem; }
-.social { padding-bottom: var(--space); font-size: 14px; flex-wrap: wrap; gap: 8px; }
-.social a { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; }
-.social .arrow { width: 18px; transform: rotate(-45deg); }
-footer { border-top: 1px solid var(--ink); padding: 32px 0 48px; gap: 24px; flex-wrap: wrap; font-size: 13px; }
-footer p:first-child { max-width: 46em; }
-
-@media (max-width: 359px) {
-  body, dt, dd { font-size: 14px; }
-  .rows .category { margin-left: 62px; }
-  .rows a { grid-template-columns: 19% 1fr 18px; gap: 0 9px; }
-}
-@media (min-width: 740px) {
-  .rows a { grid-template-columns: 12% 10% 1fr 10% 40px; grid-template-rows: auto; }
-  .rows .photo, .rows .number, .rows strong, .rows .category, .rows .arrow { grid-area: auto; align-self: center; margin: 0; padding: 0; }
-  .rows .number b { display: block; font-size: clamp(34px, 4vw, 52px); }
-  .rows strong { font-size: clamp(21px, 2.55vw, 34px); }
-  .rows .category { font-size: 15px; }
-  .checks a { grid-template-columns: 12% 1fr 40px; padding: 28px 0; }
-  .checks a::before { justify-self: center; }
-  dl div { grid-template-columns: 36% 1fr; padding: 16px 0; }
-  dt { font-size: 20px; }
-  dd { font-size: 16px; }
-}
-@media (min-width: 960px) {
-  .cover { display: grid; grid-template-columns: 51% 49%; margin: 44px var(--edge) 0; }
-  .hero { padding: 42px 0; align-self: center; }
-  h1 { font-size: min(6.2vw, 82px); }
-  .hero::before { width: 68px; margin-bottom: 32px; }
-  .hero p { width: 86%; font-size: 17px; margin-top: 34px; }
-  .cover > .photo { height: auto; max-height: none; position: relative; }
-  .cover img { position: absolute; }
-  #first { padding-top: 48px; }
-  article { display: grid; grid-template-columns: 51% 1fr; align-items: start; }
-  .meta { grid-area: 1 / 1; }
-  h3 { grid-area: 2 / 1 / 4; font-size: min(3.75vw, 50px); }
-  h3 span { display: block; }
-  article p { grid-area: 1 / 2 / 3; margin: 18px 0 24px; }
-  .button { grid-area: 3 / 2; width: 280px; }
-  .method { grid-template-columns: 1.15fr 1fr; gap: 8vw; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .photo img, .button { transition: none; }
+.plate { height:118vw }
+.puppet { width:100%; left:0; top:6vw }
+h1 { top:6vw; left:6vw; font-size:10.6vw }
+@media(min-width:760px) {
+  .plate { height:min(64vw,940px) }
+  .puppet { width:min(51vw,750px); left:0; top:0 }
+  h1 { top:5vw; left:54%; font-size:min(6.6vw,96px) }
+  .lead { top:min(33vw,480px); left:54%; width:40% }
 }
 </style>
 </head>
@@ -170,26 +140,27 @@ footer p:first-child { max-width: 46em; }
   <nav><a href="#records">記録を読む</a><a href="#about">この場所について</a></nav>
 </header>
 <main>
-  <div class="cover">
   <section class="hero">
-    <h1>常識を疑う。<br>
-その“正解”は、<br>誰の都合か<span class="accent">。</span></h1>
-    <div>
+    <div class="plate">
+    <img class="puppet" src="img/hero_door.jpg" width="1024" height="1280" alt="壁のない扉を律儀にくぐる人々の横を、一人だけ素通りして歩いていく人">
+    <h1><span>常識を疑う。</span><span>その“正解”は、</span><span>誰の都合か<span class="accent">。</span></span></h1>
+    </div>
+    <div class="lead">
       <p>テレビが言う正解にも、<span class="keep">それを否定して売られる正解にも。</span><span class="keep">身体・食・暮らし・社会</span>の<span class="keep">“当たり前”</span>を、<span class="keep">事実と仕組みから解いていく記録。</span></p>
-      <a class="link" href="#first">最初の記録を読む ↓</a>
+      <a class="link" href="#first">最初の記録を読む<span class="arrow" aria-hidden="true">↓</span></a>
     </div>
   </section>
-
-  <div class="photo"><img src="work/hero.jpg" alt="" fetchpriority="high"></div>
-  </div>
 
   <section id="first">
     <h2>まず、この一本</h2>
     <article>
-      <div class="meta"><span class="number">記録 <b>02</b></span><span class="category">社会</span></div>
+      <img src="img/gear_machine.jpg" width="1040" height="864" alt="巨大な時計と歯車の機械へ、階段を登っていく人の列">
+      <div class="copy">
+      <div class="meta">記録 02　社会</div>
       <h3>仕事はなぜ、<span>1日8時間なの？</span></h3>
       <p>朝9時から夕方6時まで。この長さは、身体が決めたのか、誰かが決めたのか。年表と記録から、働く一日の成り立ちをたどる。</p>
-      <a class="button" href="work/index.html">この記録を読む <span>→</span></a>
+      <a class="link" href="work/index.html">この記録を読む<span class="arrow" aria-hidden="true">→</span></a>
+      </div>
     </article>
   </section>
 
@@ -213,30 +184,28 @@ footer p:first-child { max-width: 46em; }
     </div>
     <div class="rows">
       <a href="work/index.html">
-        <span class="photo"><img src="work/hero.jpg" alt="" loading="lazy"></span>
-        <span class="number">記録 <b>02</b></span>
+        <img src="img/gear_machine.jpg" width="1040" height="864" alt="" loading="lazy">
+        <span class="number">02</span>
         <strong>仕事はなぜ、<span>1日8時間なの？</span></strong>
-        <span class="category">社会</span>
-        <span class="arrow" aria-hidden="true"></span>
+        <span class="category">社会</span><span class="arrow" aria-hidden="true">→</span>
       </a>
       <a href="origins/index.html">
-        <span class="photo"><img src="origins/hero.jpg" alt="" loading="lazy"></span>
-        <span class="number">記録 <b>01</b></span>
+        <img src="img/meal_calm.jpg" width="1536" height="864" alt="" loading="lazy">
+        <span class="number">01</span>
         <strong>1日3食は、いつから？</strong>
-        <span class="category">食・社会</span>
-        <span class="arrow" aria-hidden="true"></span>
+        <span class="category">食・社会</span><span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
   <section class="inspection">
-    <h2>自分の“当たり前”を点検する</h2>
+    <h2>自分の<span class="keep">“当たり前”を</span><span class="keep">点検する</span></h2>
     <div>
       <p>正解を当てるクイズではない。自分がどの常識を無意識に飲み込んでいるかを、<span class="keep">2分で確かめる道具。</span></p>
-      <div class="checks">
-        <a href="body/index.html">身体の点検<span class="arrow" aria-hidden="true"></span></a>
-        <a href="food/index.html">食べものの点検<span class="arrow" aria-hidden="true"></span></a>
-        <a href="sleep/index.html">眠りと暮らしの点検<span class="arrow" aria-hidden="true"></span></a>
+      <div class="rows">
+        <a href="body/index.html"><span class="number">01</span><strong>身体の点検</strong><span class="category">10問</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a href="food/index.html"><span class="number">02</span><strong>食べものの点検</strong><span class="category">10問</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a href="sleep/index.html"><span class="number">03</span><strong>眠りと暮らしの点検</strong><span class="category">10問</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -262,7 +231,7 @@ footer p:first-child { max-width: 46em; }
 
   <section class="social">
     <p>新しい記録ができたら、Instagramで知らせる。</p>
-    <a class="link" href="https://www.instagram.com/kazu.nature_soul/" target="_blank" rel="noopener">Instagram<span class="arrow" aria-hidden="true"></span></a>
+    <a class="link" href="https://www.instagram.com/kazu.nature_soul/" target="_blank" rel="noopener">Instagram<span class="arrow" aria-hidden="true">→</span></a>
   </section>
 </main>
 <footer>
