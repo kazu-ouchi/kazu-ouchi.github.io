@@ -1,0 +1,93 @@
+/* 本質追究ラボ 共通テーマ（トップページ案Jに合わせる：紙・墨・朱。朱は面ではなく点と線） */
+:root {
+  --paper: #F6F4EF;
+  --card: #F6F4EF;
+  --ink: #141414;
+  --muted: #4A4843;
+  --rule: #14141433;
+  --wash: #EAE7DF;
+  --slate: #141414;
+  --slate-soft: #E3E0D8;
+  --sage: #141414;
+  --sage-soft: #E3E0D8;
+  --terra: #B23A2E;
+  --terra-soft: #F2E4DF;
+  --brass: #6A665E;
+  --brass-soft: #E3E0D8;
+  --red: #B23A2E;
+  --mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+}
+body { background: var(--paper); color: var(--ink); line-break: strict; }
+
+/* サイト共通の看板（トップと同じ） */
+.labbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: clamp(12px, 1.25vw, 22px) max(6vw, (100vw - 1190px) / 2); border-bottom: 1px solid var(--ink); background: var(--paper); }
+.labbar .brand { font: 600 clamp(17px, 1.65vw, 26px)/1.4 var(--mincho); letter-spacing: .09em; color: var(--ink); text-decoration: none; }
+.labbar nav { display: flex; gap: 3.4vw; font-size: clamp(12px, 1vw, 15px); }
+.labbar nav a { color: var(--ink); text-decoration: none; padding: 7px 0; }
+.labbar nav a:hover, .labbar .brand:hover { text-decoration: underline 1px; text-underline-offset: .32em; }
+@media (max-width: 370px) { .labbar nav { gap: 9px; font-size: 11px } .labbar .brand { font-size: 15px; letter-spacing: .04em } }
+
+/* 現在地 */
+.backbar { border-bottom: 1px solid var(--rule); }
+.backbar a { color: var(--ink); }
+.backbar span { color: var(--terra); }
+
+/* 絵：写真ではなく風刺画。紙に溶け込ませ、全体を見せる */
+.hero, .cover, .rcard .pic { background-color: var(--paper) !important; background-size: contain !important; background-position: center bottom !important; }
+.cover::after { display: none; }
+.hero .tag span, .cover .tag span, .rcard .pic span { background: var(--paper); color: var(--terra); border: 1px solid var(--terra); padding: 1px 8px; }
+
+/* 見出し：明朝の圧。句点代わりの朱の点は h1 の span に */
+h1 { letter-spacing: -.02em; }
+h1 span { color: var(--ink); }
+h2:not(.k):not(.sec-h):not(.rhead)::before { content: ""; display: block; width: 2px; height: 40px; background: var(--red); margin-bottom: .6em; }
+.sec-h::before { content: ""; display: inline-block; width: .5em; height: .5em; background: var(--red); margin-right: .55em; vertical-align: .1em; }
+
+/* カード：面を塗らず、墨の線で締める */
+.ask, .myth, .panel, .rcard { background: var(--paper); border: 1px solid var(--ink); }
+.ask .k, .eyebrow, .qno, .rlabel { color: var(--terra); }
+.pick button, .choice { background: var(--paper); border: 1px solid var(--ink); }
+.pick button[aria-pressed="true"], .choice.picked { background: var(--ink); color: var(--paper); }
+.choice.picked .mk-batsu::before, .choice.picked .mk-batsu::after { background: var(--paper); }
+
+/* 根拠ラベル：白黒＋朱の刃 */
+.badge { background: transparent !important; border: 1px solid currentColor; padding: 0 7px; }
+.b-rec, .b-var, .b-view { color: var(--ink) !important; }
+.b-myth { color: var(--terra) !important; }
+.verdict { background: transparent; border-left: 3px solid var(--terra); }
+
+/* 年表：朱の縦線と点 */
+.tl { border-left-color: var(--ink); }
+.tl li::before { border-color: var(--ink); }
+.tl li.turn::before { background: var(--red); border-color: var(--red); }
+
+/* 締め：黒地のブロックでドラマを */
+.close { background: var(--ink); color: var(--paper); }
+.close .big { color: var(--paper); }
+.close b, .close strong { color: #E4877C; }
+
+/* ボタン：墨、触れると朱 */
+.btn, .primary { background: var(--ink); color: var(--paper); border-radius: 0; }
+.btn:hover, .primary:hover { background: var(--red); color: #fff; }
+.homeback { background: var(--paper); border-color: var(--ink); }
+.homeback:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.soon, a.soon { border: 1px solid var(--rule); }
+
+/* 判定・スタンプ：朱印 */
+.stamp.ok { color: var(--ink); background: transparent; }
+.stamp.ng { color: var(--terra); background: transparent; }
+.ticks li { background: var(--wash); }
+.ticks li.cur { background: var(--ink); }
+.ticks li.ok { background: var(--ink); }
+.ticks li.ng { background: var(--red); }
+.mk-batsu::before, .mk-batsu::after { background: var(--ink); }
+
+/* 出典 */
+.src li { border-left-color: var(--red); }
+
+/* サイト共通の足元（トップと同じ黒地） */
+.labfoot { background: var(--ink); color: #cccac5; padding: 2em max(6vw, (100vw - 1190px) / 2) 3em; font: 400 12px/1.7 "IBM Plex Mono", "Zen Kaku Gothic New", monospace; letter-spacing: .06em; margin-top: 48px; }
+.labfoot a { color: var(--paper); }
+
+/* 点検（○×）の表紙：横長の絵に合わせる */
+.cover { aspect-ratio: 16 / 10 !important; }
